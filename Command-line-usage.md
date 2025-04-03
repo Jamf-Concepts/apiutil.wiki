@@ -1,4 +1,3 @@
-
 ### SIMPLIFYING THE PATH TO THE COMMAND LINE EXECUTABLE
 
 
@@ -12,7 +11,7 @@ If the jamfapi app is in your Applications folder, you could call the command li
 
 But that's a lot to type. We should create a shortcut so we can simply say `jamfapi  ...`
 
-If you only need the shortcut for your own account, you can add an alias in your shell configuration file, either by editing it in pico, or by running this command:
+If you only need the shortcut for your own account, you can add an alias in your shell configuration file. The following is an example of adding the alias:
 
 ```sh
 sudo sh -c 'echo "\nalias jamfapi=\'/Applications/jamfapi.app/Contents/MacOS/jamfapi\'" >> ~/.zshrc'
@@ -58,7 +57,7 @@ Specifies the target API server and authentication group for the request by its 
 
 `--method, --action _METHOD_`
 
-Specifies the HTTP method for the API request (e.g., GET, POST, PUT, PATCH, DELETE). Optional. "GET" will be used if not specified. 
+(Optional) Specifies the HTTP method for the API request (e.g., GET, POST, PUT, PATCH, DELETE). "GET" will be used if not specified. 
 
 `--endpoint _PATH_`
 
@@ -66,15 +65,15 @@ Specifies the API endpoint, relative to the base server URL. For example, "/JSSR
 
 `--data _PAYLOAD_`
 
-Specifies the payload body for endpoints and methods that accept data.
+(Optional) Specifies the payload body for endpoints and methods that accept data.
 
 `--accept _MIME_TYPE_`
 
-Overrides the default `Accept` header for the request. The accept header may be specified if an endpoint supports multiple return options. There's no reason to This parameter would not be used frequently, but may , such as in the case of many Jamf Pro Classic API endpoints which can return results as either XML or JSON. The parameter is optional. If it is not specified, "application/JSON" will be returned. 
+(Optional) Overrides the default `Accept` header for the request. The accept header may be specified if an endpoint supports multiple return options. This parameter would not be used frequently. In the case of many Jamf Pro Classic API endpoints, the return results can be either XML or JSON. If it is not specified, "application/JSON" will be returned. 
 
 `--content, --content-type _MIME_TYPE_`
 
-Overrides the `Content-Type` header for the request. Optional. If not specified, "text/XML" is assumed for calls to the Jamf Pro classic API and "application/JSON" is assumed for calls to the Jamf Pro API. Note: Since most endpoints only accept a single content type, there are only a few cases where this parameter could be used. 
+(Optional) Overrides the `Content-Type` header for the request. If not specified, "text/XML" is assumed for calls to the Jamf Pro classic API and "application/JSON" is assumed for calls to the Jamf Pro API. Note: Since most endpoints only accept a single content type, there are only a few cases where this parameter could be used. 
 
 > ***(to-do... I think there are some asset upload endpoints that accept binary data. Do we have a list?)***
 
@@ -121,7 +120,7 @@ If the Jamf Pro server has just one building configured and it is named "Apple P
 
 #### Same request, more parameters
 
-> The following command will return the same result as the example above because all of the added parameter values match their defaults. There's no technical reason to specify default values explicitly but some developers like to put them in anyway to make the command more self-documenting. The "\\" at the end of all but the last line is the shell script "continuation character". It's used here as an example of how to break a command into multiple lines if you wish to improve your script's readability when a command has many parameters. The parameter values in this example are wrapped in quotes. This is only technically required when a value contains an un-escaped shell delimiter character (e.g., a space), but some developers like to quote things anyway to make it easier to see that the enclosed string is the parameter's value.  
+> The following command will return the same result as the example above because all of the added parameter values match their defaults. There's no technical reason to specify default values explicitly but some developers like to put them in anyway to make the command more self-documenting. The parameter values in this example are wrapped in quotes. This is only technically required when a value contains an un-escaped shell delimiter character (e.g., a space), but some developers like to quote things anyway to make it easier to see that the enclosed string is the parameter's value. The "\\" at the end of all but the last line is the shell script "continuation character". It's used here as an example of how to break a command into multiple lines if you wish to improve your script's readability when a command has many parameters. 
 
 ```sh
 jamfapi \
@@ -133,7 +132,7 @@ jamfapi \
 
 #### Retrieving XML
 
-The output of API commands would be JSON because JSON is jamfapi's default and we did not override it with an --accept parameter. But since we are using a Classic API endpoint, we also have the choice to request XML output. To do so, we would add the --accept parameter. 
+The output of API commands are JSON as it is both jamfapi's default and we did not override it with an --accept parameter. But since we are using a Classic API endpoint, we also have the choice to request XML output adding the --accept parameter. 
 
 ```sh
 jamfapi --target "pro-prod" --endpoint "/JSSResource/buildings" --accept "text/xml"
@@ -157,7 +156,7 @@ jamfapi --method "POST" --endpoint "/api/v1/buildings" --data '{"name": "Apple P
 
 #### Pagination
 
-Some Jamf Pro Endpoints return "paginated" data. For example, if we want to retrieve complete details on every computer from a Jamf Pro instance that manages  tens of thousands of devices, it would be a lot more manageable to download them in chunks. So a script that wants the full list will require some looping and logic to obtain the full list. The jamfapi utility will take care of that for you, downloading all pages and returning them in a single response. However, if you want your script to process the chunks individually, you can include the pagination parameters in your URL. 
+Some Jamf Pro Endpoints return "paginated" data. For example, if we want to retrieve complete details on every computer from a Jamf Pro instance that manages tens of thousands of devices, it would be a lot more manageable to download them in chunks. So a script that wants the full list will require some looping and logic to obtain the full list. The jamfapi utility will take care of that for you, downloading all pages and returning them in a single response. However, if you want your script to process the chunks individually, you can include the pagination parameters in your URL. 
 
 Returns all computers:
 
@@ -186,11 +185,3 @@ jamfapi --endpoint "/api/v1/computers-inventory?page=3&page-size=100"
 Jamf API documentation: [https://developer.jamf.com/](https://developer.jamf.com/)
 
 &nbsp; 
-
-&nbsp; 
-
-&nbsp; 
--
--
--
--

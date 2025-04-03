@@ -1,21 +1,16 @@
 
-<img width="819" alt="environments" src="https://github.com/user-attachments/assets/906006b5-4f3b-4328-9762-67fff57513bf" />
+Before we can make API calls, we'll need to save some login information. Opening the app will show a list of any items that have been saved. 
 
-Launching the app from Finder will provide a way to manage (add, remove, and edit) credentials for the server/servers you manage.
+![](images/env-list.png)
 
-Select Add, then choose the desired type of environment.<br>
-<img width="546" alt="addEnvironment" src="https://github.com/user-attachments/assets/990b6469-fe56-463c-9728-a85a59977d30" />
+Initially, the list inside the app will be blank. Add environments using the "Add" button. The environment name is used to describe the environment and differentiate it from other configured environments. Environment names cannot contain spaces. For Jamf Pro credentials, you may supply either a Client ID and Secret, or a Username and Password.  
 
-Enter the attributes for the selected environment.<br>
+![](images/addPro.png)
 
-Jamf Pro:<br>
-<img width="550" alt="addPro" src="https://github.com/user-attachments/assets/8c55e40e-7ed0-4eae-96ca-fb9efd534db6" />
+Jamf Protect utilizes an API Client and Secret:
+![](images/addProtect.png)
 
-Jamf Protect:<br>
-<img width="545" alt="addProtect" src="https://github.com/user-attachments/assets/40c8ccf2-4aa7-4077-95f6-317767781b05" />
+Jamf School utilizes basic auth based on network ID and key:
+![](images/addSchool.png)
 
-Jamf School:<br>
-<img width="549" alt="addSchool" src="https://github.com/user-attachments/assets/4bd23d5f-c123-4d29-b774-8fae3d867ef8" />
-
-
-
+Once at least one environment has been entered, you can start using the utility's command-line component. 
