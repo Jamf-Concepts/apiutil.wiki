@@ -51,7 +51,7 @@ jamfapi simplifies the process of making API calls to Jamf product APIs. A compa
 
 ### OPTIONS  
 
-`--target, --env, --target _Name_`
+`--target _Name_`
 
 Specifies the target API server and authentication group for the request by its display name. The parameter is optional if only one environment has been configured and required if multiple environments have been configured. 
 
