@@ -164,20 +164,15 @@ Returns all computers:
 jamfapi --endpoint "/api/v1/computers-inventory"
 ```
 
-Returns the third page of 100 computers:
+[Returns the third page of 100 computers:]: #
 
-```sh
-jamfapi --endpoint "/api/v1/computers-inventory?page=3&page-size=100"
-```
+[```sh jamfapi --endpoint "/api/v1/computers-inventory?page=3&page-size=100"```]: #
 
 ### EXIT STATUS  
 
 ```
-20x-50x : The HTTP Status code returned by the Jamf API
- 0      : Parameter Error
--1      : DNS Error
--2      : Connection Error
--3      : Timeout Error
+0      : success
+1      : error
 ```
 
 ### SEE ALSO  
