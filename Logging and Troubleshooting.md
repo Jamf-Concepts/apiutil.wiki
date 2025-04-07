@@ -38,4 +38,15 @@ Where `Prod-api` is an environment saved in the app.  The log stream should yiel
 2025-03-27 21:34:31.753908-0400 0xa3a572   Info        0x0                  66389  0    jamfapi: [org.jamfie.jamfapi:jpapiService_getPage] api/v1/buildings found on page 0: 7
 ```
 
-To get more details from the log use `--debug` rather than `--info`.
+To get more details from the log use `--debug` rather than `--info`.<br>
+
+Consider the following command, where we've typed 'building' rather than 'buildings':<br>
+```jamfapi --target Prod-api --endpoint api/v1/building```
+
+We'll see in the log stream:<br>
+```
+2025-04-07 13:33:19.908960-0400 0x403f84   Info        0x0                  16378  0    jamfapi: (jamfapi.debug.dylib) [org.jamfie.jamfapi:runSilently] Jamf Pro GET api/v1/building
+2025-04-07 13:33:20.039938-0400 0x403f87   Info        0x0                  16378  0    jamfapi: (jamfapi.debug.dylib) [org.jamfie.jamfapi:jpapiService_getPage] page 0 status code: 404
+```
+
+```Status code: 404``` should help us realize the endpoint we specified, ```api/v1/building```, doesn't exist.
