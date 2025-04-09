@@ -5,10 +5,6 @@
 * Use the UI to manage credentials for the Jamf Pro / Protect / School environement(s) you manage.
 * Use the binary within the app bundle to make api calls to your environment.
 
-- [Managing Environments](#managing-environments)
-- [Command Line Usage](#command-line-usage)
-- [Logging and Troubleshooting](#logging-and-troubleshooting)
-
 
 ### Managing Environments
 
