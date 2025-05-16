@@ -1,7 +1,7 @@
 ![](./images/jamfapiIcon.png)
 
 
-## The jamfapi Command Line Utility
+## The API Command Line Utility
 
 jamfapi(1)
 
@@ -21,7 +21,6 @@ jamfapi simplifies the process of making API calls to Jamf product APIs. A compa
 
 ### OPTIONS  
 
-
 | Argument                              | Description |
 |---------------------------------------|-------------|
 | `--target <NAME>`                     | Specifies the target API server and authentication for the request by its display name. <br>*(Optional if only one target has been configured for the app, required otherwise)* |
@@ -30,6 +29,7 @@ jamfapi simplifies the process of making API calls to Jamf product APIs. A compa
 | `--data <PAYLOAD>`                    | Specifies the payload body for endpoints (POST/PUT/PATCH) and methods that accept data. <br>*(Omit unless data is required by the HTTP method)* |
 | `--accept <MIME_TYPE>`                | Overrides the default `Accept` header. Used for endpoints that can return data in multiple formats (Jamf Pro's Classic API can return data as either JSON or XML). *(Optional, "application/JSON") will be requested if not specified* |
 | `--content`, `--content-type <MIME_TYPE>` | Overrides the `Content-Type` header for the request. <br>*(Optional, defaults to "text/XML" for Classic API, "application/JSON" for Jamf Pro API)* |
+| `--cacheLocalAuth "true|false"` | For targets where the Mac user will be required to authenticate to access the target information, use "true" to cache the auth. If you include the same option when making subsequent calls, the cached authentication will be re-used. Use "false" to delete the cached authentication. |
 
 
 
@@ -37,12 +37,12 @@ jamfapi simplifies the process of making API calls to Jamf product APIs. A compa
 
 Get a list of buildings:  
 ```
-jamfapi --target "pro-prod" --endpoint "/JSSResource/buildings"
+jamfapi --target "pro-prod" --path "/JSSResource/buildings"
 ```
 
 Create a new building:  
 ```
-jamfapi --method "POST" --endpoint "/JSSResource/buildings" --data "<building><name>Building Name</name></building>"
+jamfapi --method "POST" --path "/JSSResource/buildings" --data "<building><name>Building Name</name></building>"
 ```
 ### EXIT STATUS  
 
@@ -53,4 +53,6 @@ jamfapi --method "POST" --endpoint "/JSSResource/buildings" --data "<building><n
 
 ### SEE ALSO  
 
-Jamf API documentation: [https://developer.jamf.com/](https://developer.jamf.com/)
+Extended examples for some Jamf Products are available in the following sections of this document. 
+
+Jamf's API Developer Documentation homepage: [https://developer.jamf.com/](https://developer.jamf.com/)

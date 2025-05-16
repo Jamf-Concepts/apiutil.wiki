@@ -8,34 +8,36 @@
 
 ## Examples for Jamf School
 
+Please see the [Jamf School API Documentation](https://school.jamfcloud.com/api/docs/) for information about available Jamf School API endpoints.
+
 ### Fetching an API Auth string
 
-Assuming our Jamf School entry in the API Helper GUI app is named "school"...
+Assuming our Jamf School entry in the API Utility GUI app is named "school"...
 
 ```sh
 jamfapi --target "school"
 ```
 
-That returns the encoded form of the configured username/password. You *could* use that in an API call if you wanted: 
+That returns the encoded form of the configured username/password. You *could* use that in an API call if you wanted. 
 
 ```sh
+# Return a list of configured apps
 URL='https://my-school.jamfcloud.com/api/apps/'
 AUTH=$(jamfapi --target "school")
 
-JSON=$(curl \
---silent \
---show-error \
---header "Authorization: Basic ${AUTH}" \
---url "${URL}")
+curl \
+ --silent \
+ --show-error \
+ --header "Authorization: Basic ${AUTH}" \
+ --url "${URL}"
 ```
 
 ### Even Easier
 
-
-API Helper can handle the auth and API call in one step.
+The API Utility can handle the auth and API call in one step. This script returns a count of the devices managed by Jamf School. 
 
 ```sh
-JSON=$(jamfapi --target school --endpoint "/api/devices")
+JSON=$(jamfapi --target "school" --path "/api/devices")
 
 DEVICE_COUNT=$(echo $JSON | tr -d '\n' | jq '.count')
 echo "You have ${DEVICE_COUNT} devices in Jamf School"

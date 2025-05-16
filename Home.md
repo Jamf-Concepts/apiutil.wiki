@@ -1,17 +1,28 @@
-
 ![](./images/jamfapiIcon.png)
-
 
 
 ![GitHub release (latest by date)](https://img.shields.io/github/v/release/Jamf-Concepts/jamfapi?display_name=tag) ![GitHub all releases](https://img.shields.io/github/downloads/Jamf-Concepts/jamfapi/total)
 
 
-# Jamf API Helper
+# Jamf API Utility
 
 A macOS app to simplify the creation of admin API scripts
 
-The project is offered under the terms of the [Jamf Concepts Use Agreement](https://resources.jamf.com/documents/jamf-concept-projects-use-agreement.pdf). 
+### Terms of Use
 
+The application and this documentation are copyright 2025, Jamf Software LLC. The project is offered under the terms of the [Jamf Concepts Use Agreement](https://resources.jamf.com/documents/jamf-concept-projects-use-agreement.pdf). 
+
+
+### Sharing Your Feedback
+
+We'd love to hear about your experience using the utility and suggestions for improvements. Please use [GitHub Issues](https://github.com/Jamf-Concepts/jamfapi/issues) to contact us. 
+
+
+### Requirements
+
+* macOS 14.6 or greater
+* API access to one of more Jamf Product instances
+ 
 
 &nbsp;
 
@@ -19,15 +30,15 @@ The project is offered under the terms of the [Jamf Concepts Use Agreement](http
 
 The application has two components:
 
-1. A macOS GUI app is used to add API "targets" to your user keychain. These hold connection information for your Jamf servers. 
+1. A macOS GUI app where you'll enter connection information for your Jamf servers. 
 
-2. A command-line binary used to access the keychain information and simplify API calls. 
+2. A command-line binary used to access the connection information and simplify API calls. 
 
 Say we're writing a script to pull down information about all the computers enrolled in Jamf Pro. We would first need to write some code to obtain a bearer token using the API's auth endpoint, and if we're being diligent, we would add the ability to refresh tokens as they near expiration and invalidate them when they're no longer needed. Then we'd need a looping structure with some logic to fetch all pages from the `/api/v1/computers-inventory` endpoint, concatenating or processing the pages as we go. 
 
-The Jamf API Helper app simplifies all of that. Once we've saved our credentials, instead of writing the 50-line script described above, now it's just a one-liner...
+The Jamf API Utility app simplifies all of that. Once we've saved our credentials, instead of writing the 50-line script described above, now it's just a one-liner...
 
-`jamfapi --endpoint "/api/v1/computers-inventory"`
+`jamfapi --path "/api/v1/computers-inventory"`
 
 The jamfapi binary handles the rest. 
 
@@ -56,39 +67,41 @@ Open Terminal and enter a command:
 *Jamf Pro example:*
 
 ```
-/Applications/API\ Helper.app/Contents/MacOS/jamfapi --path "/JSSResource/categories"
+/Applications/API\ Utility.app/Contents/MacOS/apiutil --path "/JSSResource/categories"
 ```
 
 
 *Jamf School example:*
 
 ```
-/Applications/API\ Helper.app/Contents/MacOS/jamfapi --path "/api/locations"
+/Applications/API\ Utility.app/Contents/MacOS/apiutil --path "/api/locations"
 ```
 
 The app will connect to your server and return the results. 
 
 
+&nbsp;
+
 ## SIMPLIFYING THE PATH TO THE COMMAND LINE EXECUTABLE
 
 
-The command-line binary we'll be calling from Terminal or our shell scripts is buried inside the API Helper app. It's inside the bundle's `Contents/MacOS/` folder.  
+The command-line binary we'll be calling from Terminal or our shell scripts is buried inside the API Utility app. It's inside the bundle's `Contents/MacOS/` folder.  
 
 ![](images/binary.png)
 
-If the API Helper app is in your Applications folder, you could call the command line utility like this: 
+If the API Utility app is in your Applications folder, you could call the command line utility like this: 
 
-`/Applications/API\ Helper.app/Contents/MacOS/jamfapi  ...`
+`/Applications/API\ Utility.app/Contents/MacOS/jamfapi  ...`
 
 But that's a lot to type. We should create a shortcut so we can simply say `jamfapi  ...`
 
 If you only need the shortcut for your own account, you can add an alias in your shell configuration file. You can do that by editing your ~/.zshrc file by hand, or with this command line:
 
 ```sh
-sh -c "echo '\nalias jamfapi=\"/Applications/API\ Helper.app/Contents/MacOS/jamfapi\"' >> ~/.zshrc"
+sh -c "echo '\nalias jamfapi=\"/Applications/API\ Utility.app/Contents/MacOS/apiutil\"' >> ~/.zshrc"
 ```
 
-Any new terminal session will have the jamfapi alias available. If you want to update your current session, reload the shell configuration file:
+Now, any new terminal session will have the jamfapi alias available. If you want to update your current Terminal window, reload the shell configuration file:
 
 ```sh
 source ~/.zshrc
@@ -97,46 +110,59 @@ source ~/.zshrc
 If you use bash rather than z-shell, use these commands: 
 
 ```sh
-sh -c "echo '\nalias jamfapi=\"/Applications/API\ Helper.app/Contents/MacOS/jamfapi\"' >> ~/.bash_profile"
+sh -c "echo '\nalias jamfapi=\"/Applications/API\ Utility.app/Contents/MacOS/apiutil\"' >> ~/.bash_profile"
 
 source ~/.bash_profile
 ```
 
-As an alternative, if you wanted to make the simplified command available to all users and shells, we can add a wrapper script to a directory that's already in macOS's default search path. 
+After updating your shell configuration file, you'll be able to use the `jamfapi` alias instead of the full path to the command line executable. 
+
+As an alternative to all of the above, if you want to make a simplified command path available to all users, all shells, and all editors, we can add a wrapper script to a directory that's already in macOS's default search path. `/usr/local/bin` is a commonly-used location.
 
 ```sh
-sudo sh -c 'echo "#!/bin/sh\n/Applications/API\ Helper.app/Contents/MacOS/jamfapi \"\$@\"" > /usr/local/bin/jamfapi; chmod +x "/usr/local/bin/jamfapi"'
+sudo tee /usr/local/bin/jamfapi > /dev/null <<'EOF'
+#!/bin/sh
+"/Applications/API Utility.app/Contents/MacOS/apiutil" "$@"
+EOF
+
+sudo chown root:wheel /usr/local/bin/jamfapi
+sudo chmod +x /usr/local/bin/jamfapi
 ```
-
-
 
 
 &nbsp;
 
-# User's Guide
+# Managing API Targets
 
-## Managing API Targets
+### Launch the App to Manage your Targets
 
-"Targets" define the server URLs and authentications you want to use when making an API call. 
+Targets are named groups of API URLs and login information. At least one API target must be created before using the command line utility. 
 
-At least one API target must be created before using the command line utility to make API calls. Opening the app will show a list of any items that have been saved. 
+To manage your targets, open the app and you'll see a list of any items that have been saved. 
 
-<img src="images/env-list.png" width="600">
+<img src="images/env-list.png" width="900">
 
 Initially, the list will be empty. Add API targets using the "Add" button. To update a target, highlight it and click the "Modify" button. As a security precaution, you will need to re-enter the authentication secret any time you modify a target. 
 
+### Configuring Targets
 
-#### Configuring Targets
+Target information is entered or updated using a data entry screen. 
 
-Target display names are used to refer to the configuration you want to use when making API calls from the command line so they should be unique and descriptive. 
+<img src="images/addPro.png" width="600">
 
-> If you include a space in a name, you'll need to remember to double-quote it any time you reference it in a command. 
+Start by selecting the product for your target. The authentication fields will change depending on your selection. 
 
-The "Require local authentication" option may be used to protect your saved credentials. When enabled, any attempt to access the associated target information via the API Helper app will require macOS user authentication. Touch ID makes it easy. For more information, please see "[How to keep a secret](secrets.md)". 
+A **target name** is used to refer to the saved target when making API calls from the command line so they should be unique and descriptive. 
 
-<img src="images/authenticate.png" width="900">
+> Note: If you include a space in a name, you'll need to remember to double-quote it any time you reference it in a command so it might be easiest to avoid spaces. 
 
-When entering a target, you'll have the option to "Require local authentication". Use of this feature is encouraged to help prevent mis-use of saved credentials. When enabled, any attempt to access the associated target information will require authentication. Touch ID makes it easy. For more information, please see "[How to keep a secret](secrets.md)". 
+In the example below, a target has previously been saved with the name "pro". 
+
+<img src="images/namedTargets.png" width="900">
+
+Enter a **server URL** and the **login information** for your product instance. Don't include a "/" at the end of the URL. 
+
+The "**Require local authentication**" option may be used to protect your saved credentials. When enabled, attempts to access the associated target information via the API Utility app will require macOS user authentication. Touch ID makes it easy. For more information on approaches to securing script secrets, please see "[How to Keep a Secret](9_secrets.md)". For information on how to authenticate a target on scripts that make repeated API calls, please see [Caching Authentications](3_auth_cach.md).
 
 <img src="images/authenticate.png" width="900">
 
