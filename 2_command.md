@@ -1,6 +1,3 @@
-![](./images/jamfapiIcon.png)
-
-
 ## The API Command Line Utility
 
 jamfapi(1)
@@ -53,6 +50,5 @@ jamfapi --method "POST" --path "/JSSResource/buildings" --data "<building><name>
 
 ### SEE ALSO  
 
-Extended examples for some Jamf Products are available in the following sections of this document. 
-
-Jamf's API Developer Documentation homepage: [https://developer.jamf.com/](https://developer.jamf.com/)
+* Extended examples are available in the following sections of this document. 
+* Jamf's API Developer Documentation homepage is available at [https://developer.jamf.com/](https://developer.jamf.com/)

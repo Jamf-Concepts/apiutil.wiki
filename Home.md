@@ -1,28 +1,12 @@
-![](./images/jamfapiIcon.png)
-
-
 ![GitHub release (latest by date)](https://img.shields.io/github/v/release/Jamf-Concepts/jamfapi?display_name=tag) ![GitHub all releases](https://img.shields.io/github/downloads/Jamf-Concepts/jamfapi/total)
+
+&nbsp;
 
 
 # Jamf API Utility
 
 A macOS app to simplify the creation of admin API scripts
 
-### Terms of Use
-
-The application and this documentation are copyright 2025, Jamf Software LLC. The project is offered under the terms of the [Jamf Concepts Use Agreement](https://resources.jamf.com/documents/jamf-concept-projects-use-agreement.pdf). 
-
-
-### Sharing Your Feedback
-
-We'd love to hear about your experience using the utility and suggestions for improvements. Please use [GitHub Issues](https://github.com/Jamf-Concepts/jamfapi/issues) to contact us. 
-
-
-### Requirements
-
-* macOS 14.6 or greater
-* API access to one of more Jamf Product instances
- 
 
 &nbsp;
 
@@ -50,6 +34,13 @@ The jamfapi binary handles the rest.
 
 # Installation and Configuration
 
+
+## Requirements
+
+* macOS 14.6 or greater
+* API access to one or more Jamf Products
+
+
 ## Quick Start
 
 ### 1. Installation
@@ -58,7 +49,7 @@ Please only download the jamfapi app from [GitHub Releases](https://github.com/J
 
 ### 2. Configure a target
 
-Open the app and click the `Add` button to enter an API user for your Jamf server. Don't add more than one for now. 
+Open the app and click the `Add` button to enter an API user for a Jamf server. Don't add more than one for now. 
 
 ### 3. Try it out
 
@@ -93,7 +84,7 @@ If the API Utility app is in your Applications folder, you could call the comman
 
 `/Applications/API\ Utility.app/Contents/MacOS/jamfapi  ...`
 
-But that's a lot to type. We should create a shortcut so we can simply say `jamfapi  ...`
+But that's a lot to type. We can create a shortcut so we can simply say `jamfapi  ...`. 
 
 If you only need the shortcut for your own account, you can add an alias in your shell configuration file. You can do that by editing your ~/.zshrc file by hand, or with this command line:
 
@@ -128,7 +119,7 @@ EOF
 sudo chown root:wheel /usr/local/bin/jamfapi
 sudo chmod +x /usr/local/bin/jamfapi
 ```
-
+In the remainder of this document, we'll be calling the command line utility as `jamfapi` rather than with the full path. 
 
 &nbsp;
 
@@ -136,25 +127,23 @@ sudo chmod +x /usr/local/bin/jamfapi
 
 ### Launch the App to Manage your Targets
 
-Targets are named groups of API URLs and login information. At least one API target must be created before using the command line utility. 
+Targets are named combinations of Server URLs and login information. At least one API target must be created before using the command line utility. 
 
 To manage your targets, open the app and you'll see a list of any items that have been saved. 
 
-<img src="images/env-list.png" width="900">
+<img src="images/targets-list.png" width="900">
 
-Initially, the list will be empty. Add API targets using the "Add" button. To update a target, highlight it and click the "Modify" button. As a security precaution, you will need to re-enter the authentication secret any time you modify a target. 
+Add API targets using the "Add" button. To update a target, highlight it and click the "Modify" button. As a security precaution, you will need to re-enter the authentication secret any time you modify a target. 
 
-### Configuring Targets
+### Configuring a Target
 
-Target information is entered or updated using a data entry screen. 
-
-<img src="images/addPro.png" width="600">
+A data entry window will open when you click the "Add" or "Modify" buttons. 
 
 Start by selecting the product for your target. The authentication fields will change depending on your selection. 
 
 A **target name** is used to refer to the saved target when making API calls from the command line so they should be unique and descriptive. 
 
-> Note: If you include a space in a name, you'll need to remember to double-quote it any time you reference it in a command so it might be easiest to avoid spaces. 
+> Note: If you include a space in a name, you'll need to remember to double-quote it any time you reference it from the command line so it might be easiest to avoid using spaces. 
 
 In the example below, a target has previously been saved with the name "pro". 
 
@@ -189,3 +178,18 @@ Jamf Protect's [graphQL API](https://learn.jamf.com/en-US/bundle/jamf-protect-do
 The Jamf School API uses a [Network ID and API key](https://school.jamfcloud.com/api/docs/) for authentication:
 
 <img src="images/addSchool.png" width="600">
+
+
+&nbsp;
+
+## Concept Project Notes
+
+### Terms of Use
+
+This project is offered under the terms of the [Jamf Concepts Use Agreement](https://resources.jamf.com/documents/jamf-concept-projects-use-agreement.pdf). The application and this documentation are Copyright 2025, Jamf Software LLC. 
+
+
+### Sharing Your Feedback
+
+We'd love to hear about your experience using the utility and suggestions for improvements. Please use [GitHub Issues](https://github.com/Jamf-Concepts/jamfapi/issues) to contact us. 
+
