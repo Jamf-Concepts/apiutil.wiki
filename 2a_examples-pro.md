@@ -8,7 +8,7 @@
 jamfapi --path "/JSSResource/buildings"
 ```
 
-In this example, the only parameter specified is the endpoint. This is the simplest possible invocation of the utility. 
+In this example, the only parameter specified is the path. This is the simplest possible invocation of the utility. 
 
 - The `--target` parameter has been omitted so the command would only work in a setup where just a single target has been configured in the application's keychain. 
 - The HTTP `--method` parameter is omitted so "GET" will be used. 
@@ -43,7 +43,7 @@ jamfapi \
 
 #### Retrieving XML
 
-The output returned by the previous examples has been in JSON format because it's the jamfapi command's default and we have not overridden it with an `--accept` parameter. But if we are using a Classic API endpoint, we also have the choice to request XML output. 
+The output returned by the previous examples has been in JSON format because it's the jamfapi command's default and we have not overridden it with an `--accept` parameter. But if we are using a Classic API path, we also have the choice to request XML output. 
 
 ```sh
 jamfapi --target "pro-prod" --path "/JSSResource/buildings" --accept "text/xml"
@@ -51,17 +51,17 @@ jamfapi --target "pro-prod" --path "/JSSResource/buildings" --accept "text/xml"
 
 Historically, many API scripts using Jamf Pro's Classic API would request XML-formatted output because command line utilities for parsing XML (i.e. xpath and xmllint) came pre-installed in macOS while jq, a common tool for parsing JSON, was not. But jq is included in current versions of macOS and is generally considered to be easier to use that xpath. 
 
-However, you may require data in XML format when you intend to modify it for re-use as the data for a subsequent POST or PUT to a Classic API endpoint. Jamf Pro's Classic API accepts only XML data for these http methods. 
+However, you may require data in XML format when you intend to modify it for re-use as the data for a subsequent POST or PUT to a Classic API path. Jamf Pro's Classic API accepts only XML data for these http methods. 
 
 #### Creating a new resource
 
-This example shows how to use Jamf Pro's Classic API to create a new building. Because we're using a classic API endpoint, we supply the data as XML. 
+This example shows how to use Jamf Pro's Classic API to create a new building. Because we're using a classic API path, we supply the data as XML. 
 
 ```sh
 jamfapi --method "POST" --path "/JSSResource/buildings" --data "<building><name>Apple Park</name></building>"
 ```
 
-The buildings object endpoint has a sibling in the more modern Jamf Pro API that can be used to accomplish the same thing. But where the Classic API uses XML input, the Jamf Pro API requires JSON. Note that because the data value contains double-quotes and spaces, we wrap the JSON in single quotes. 
+The Classic API's buildings path has a sibling in the more modern Jamf Pro API that can be used to accomplish the same thing. But where the Classic API uses XML input, the Jamf Pro API requires JSON. Note that because the data value contains double-quotes and spaces, we wrap the JSON in single quotes. 
 
 ```sh
 jamfapi --method "POST" --path "/api/v1/buildings" --data '{"name": "Apple Park"}'
@@ -99,7 +99,7 @@ This command will returns all computers, though behind the scenes, the API Utili
 jamfapi --path "/api/v1/computers-inventory"
 ```
 
-There may be cases, especially if you have many thousands of devices, where you may prefer to receive paginated data so you can process records in batches. To do so, just include the pagination query parameters in your endpoint. You can also include parameters to filter results and/or request that the results be sorted on the server-side, or include a "section" parameter to limit the response to only the kinds of data you need. 
+There may be cases, especially if you have many thousands of devices, where you may prefer to receive paginated data so you can process records in batches. To do so, just include the pagination query parameters in your path. You can also include parameters to filter results and/or request that the results be sorted on the server-side, or include a "section" parameter to limit the response to only the kinds of data you need. 
 
 Query parameters are especially useful with the  [computers-inventory](https://developer.jamf.com/jamf-pro/reference/get_v1-computers-inventory) and its [mobile-devices-detail](https://developer.jamf.com/jamf-pro/reference/get_v2-mobile-devices-detail) sibling. 
 

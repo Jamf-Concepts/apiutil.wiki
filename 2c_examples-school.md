@@ -8,7 +8,7 @@
 
 ## Examples for Jamf School
 
-Please see the [Jamf School API Documentation](https://school.jamfcloud.com/api/docs/) for information about available Jamf School API endpoints.
+Please see the [Jamf School API Documentation](https://school.jamfcloud.com/api/docs/) for information about available Jamf School API paths.
 
 ### Fetching an API Auth string
 

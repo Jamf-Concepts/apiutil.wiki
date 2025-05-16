@@ -24,10 +24,10 @@ GROUP_NAME="students"
 # url-encode the group name in case there's a space
 GROUP_NAME_ENCODED=$(jq -rn --arg v "$GROUP_NAME" '$v|@uri')  
 
-ENDPOINT="/JSSResource/mobiledevicegroups/name/${GROUP_NAME_ENCODED}"
+PATH="/JSSResource/mobiledevicegroups/name/${GROUP_NAME_ENCODED}"
 
 # Make an API call
-group_json=$(jamfapi --target "$TARGET" --endpoint "$ENDPOINT" 2>&1)
+group_json=$(jamfapi --target "$TARGET" --path "$PATH" 2>&1)
 
 # Check for errors
 if [[ $? -ne 0 ]]; then
@@ -65,7 +65,7 @@ If we have a group called "students" with two members, the script will output:
 ✅ Found 2 devices
 ```
 
-But if we have a typo in the group name and it doesn't exist, or if the ENDPOINT path isn't valid, the script will return:
+But if we have a typo in our group name, the path won't be valid. The script will return:
 
 ```sh
 ❌ Error running jamfapi. The API returned:

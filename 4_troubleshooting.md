@@ -21,12 +21,12 @@ You can produce more easily readable logs by adding `--style compact` to the log
 
 In another Terminal tab or window, run a jamfapi command, for example:
 
-`jamfapi --target <your target> --endpoint /api/v1/buildings`
+`jamfapi --target <your target> --path /api/v1/buildings`
 
 The log stream should yield output similar to the following.
 
 ```
-jamfapi: [org.jamfie.jamfapi:runSilently] Running silently with arguments: --env Prod-api --endpoint api/v1/buildings
+jamfapi: [org.jamfie.jamfapi:runSilently] Running silently with arguments: --env Prod-api --path api/v1/buildings
 jamfapi: [org.jamfie.jamfapi:runSilently] fetching password...
 jamfapi: [org.jamfie.jamfapi:teamId] Resolving team ID...
 jamfapi: [org.jamfie.jamfapi:teamId] found team ID: 483DWKW443
