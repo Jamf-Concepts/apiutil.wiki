@@ -1,6 +1,6 @@
 ## Table of Contents
 
-![icon](/images/icon.png)
+![icon](images/icon.png)
 
 * [Installation & Configuration](Home)
 * [The Jamf API Command Line Utility](2_command)
