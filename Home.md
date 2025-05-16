@@ -73,7 +73,7 @@ The app will connect to your server and return the results.
 
 &nbsp;
 
-## SIMPLIFYING THE PATH TO THE COMMAND LINE EXECUTABLE
+## Simplifying the Path to the Command Line Executable
 
 
 The command-line binary we'll be calling from Terminal or our shell scripts is buried inside the API Utility app. It's inside the bundle's `Contents/MacOS/` folder.  
