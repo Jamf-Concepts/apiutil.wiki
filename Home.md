@@ -1,4 +1,4 @@
-![GitHub release (latest by date)](https://img.shields.io/github/v/release/Jamf-Concepts/apiutil?display_name=tag) ![GitHub all releases](https://img.shields.io/github/downloads/Jamf-Concepts/jamfapi/total)
+![GitHub release (latest by date)](https://img.shields.io/github/v/release/Jamf-Concepts/apiutil?display_name=tag) ![GitHub all releases](https://img.shields.io/github/downloads/Jamf-Concepts/apiutil/total)
 
 &nbsp;
 
@@ -82,9 +82,9 @@ The command-line binary we'll be calling from Terminal or our shell scripts is b
 
 If the API Utility app is in your Applications folder, you could call the command line utility like this: 
 
-`/Applications/API\ Utility.app/Contents/MacOS/jamfapi  ...`
+`/Applications/API\ Utility.app/Contents/MacOS/apiutil  ...`
 
-But that's a lot to type. We can create a shortcut so we can simply say `jamfapi  ...`. (Note that the examples in this documentation assume you've made a "jamfapi" alias but you can call it whatever you want.)
+But that's a lot to type. We can create a shortcut so we can simply say `jamfapi  ...`. (Note that the examples in this documentation assume you've made an alias called "jamfapi" but you can call it whatever you want.)
 
 If you only need the shortcut for your own account, you can add an alias in your shell configuration file. You can do that by editing your ~/.zshrc file by hand, or with this command line:
 
