@@ -84,7 +84,7 @@ That approach has the significant advantage of achieving encryption at rest. But
 
 ### Securing Credentials with the API Utility
 
-The jamfapi utility tries to promote good practices by making it easier for us to do the right thing. We can create lots of target configurations, each with the minimum required authorization required by our applications. You only have to enter a target's secrets once when you're creating the target and thereafter you can call on them by name, making it much easier to use complex passwords and switch from using username and password logins to role-based access controls and client credential authentication. Also, the secrets stored in the keychain by the API utility can only be read by the API utility, or by Keychain Access with an admin authentication. Other processes won't be permitted to access them. 
+The API Utility tries to promote good practices by making it easier for us to do the right thing. We can create lots of target configurations, each with the minimum required authorization required by our applications. You only have to enter a target's secrets once when you're creating the target and thereafter you can call on them by name, making it much easier to use complex passwords and switch from using username and password logins to role-based access controls and client credential authentication. Also, the secrets stored in the keychain by the API utility can only be read by the API Utility, or by Keychain Access with an admin authentication. Other processes won't be able to access them. 
 
 
 ### API Secrets in other Languages
