@@ -89,8 +89,8 @@ The jamfapi utility tries to promote good practices by making it easier for us t
 
 ### API Secrets in other Languages
 
-Most MacAdmins write shell scripts to perform API interactions, but more advanced admins and integration developers may be more likely to use languages like C#, PowerShell, Python, Ruby, or Swift. You can call the `jamfapi` utility from any language that permits shell calls and returns stdout as the result to take advantage of all the same features it provides to shell scripts. It's unlikely that you'll want to do that, however, because modern languages often have native SDKs for interacting with APIs and standard approaches for maintaining secret security. 
+Lots of Mac admins write shell scripts to perform system administration tasks and automations that interact with APIs, but more advanced admins and integration developers are probably using languages like C#, PowerShell, Python, Ruby, or Swift. There's no reason why you couldn't call the API command line utility from any language that permits making a shell call to take advantage of all the same features the  utility provides to shell scripts. But it's unlikely that you'll want to do that. Modern languages often have native SDKs for interacting with APIs and standard approaches for maintaining secret security. 
 
-Some popular Jamf API SDKs are listed in the [Jamf Pro API Developer Resources](https://developer.jamf.com/jamf-pro/docs/jamf-pro-api-developer-resources) page on our Developer site. 
+Some Jamf API SDKs with native support for a variety of popular languages are listed in the [Jamf Pro API Developer Resources](https://developer.jamf.com/jamf-pro/docs/jamf-pro-api-developer-resources) page on our Developer site. 
 
 More information about Keychain security is available from [Apple Developer: Storing Keys in the Keychain](https://developer.apple.com/documentation/security/storing-keys-in-the-keychain)
