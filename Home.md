@@ -1,4 +1,4 @@
-![GitHub release (latest by date)](https://img.shields.io/github/v/release/Jamf-Concepts/jamfapi?display_name=tag) ![GitHub all releases](https://img.shields.io/github/downloads/Jamf-Concepts/jamfapi/total)
+![GitHub release (latest by date)](https://img.shields.io/github/v/release/Jamf-Concepts/apiutil?display_name=tag) ![GitHub all releases](https://img.shields.io/github/downloads/Jamf-Concepts/jamfapi/total)
 
 &nbsp;
 
@@ -24,7 +24,7 @@ The Jamf API Utility app simplifies all of that. Once we've saved our credential
 
 `jamfapi --path "/api/v1/computers-inventory"`
 
-The jamfapi binary handles the rest. 
+The apiutil binary handles the rest. 
 
 > **Note:** This project is intended for use by Jamf admins writing scripts to run on their own computers, not for scripts that run on the Macs they manage. Secrets sent to client devices, no matter the delivery mechanism or obfuscation used, are discoverable by users or malware. Secrets for cloud applications and functions should be handled using a secret manager supported by your cloud platform. 
 
@@ -45,7 +45,7 @@ The jamfapi binary handles the rest.
 
 ### 1. Installation
 
-Please only download the jamfapi app from [GitHub Releases](https://github.com/Jamf-Concepts/jamfapi/releases/latest). The app is signed by JAMF Software (483DWKW443). Install the .app file in your Applications folder. 
+Please only download the API Utility app from [GitHub Releases](https://github.com/Jamf-Concepts/apiutil/releases/latest). The app is signed by Jamf Software (483DWKW443). Install the .app file in your Applications folder. 
 
 ### 2. Configure a target
 
@@ -84,7 +84,7 @@ If the API Utility app is in your Applications folder, you could call the comman
 
 `/Applications/API\ Utility.app/Contents/MacOS/jamfapi  ...`
 
-But that's a lot to type. We can create a shortcut so we can simply say `jamfapi  ...`. 
+But that's a lot to type. We can create a shortcut so we can simply say `jamfapi  ...`. (Note that the examples in this documentation assume you've made a "jamfapi" alias but you can call it whatever you want.)
 
 If you only need the shortcut for your own account, you can add an alias in your shell configuration file. You can do that by editing your ~/.zshrc file by hand, or with this command line:
 
@@ -127,7 +127,7 @@ In the remainder of this document, we'll be calling the command line utility as 
 
 ### Launch the App to Manage your Targets
 
-Targets are named combinations of Server URLs and login information. At least one API target must be created before using the command line utility. 
+Targets are named combinations of Server URLs and login information. At least one API target must be created before using the command line portion of the utility. 
 
 To manage your targets, open the app and you'll see a list of any items that have been saved. 
 
