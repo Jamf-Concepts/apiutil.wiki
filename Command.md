@@ -26,7 +26,7 @@ jamfapi simplifies the process of making API calls to Jamf product APIs. A compa
 | `--data <PAYLOAD>`                        | Specifies the payload body for paths and methods (POST/PUT/PATCH) that accept data. <br>*(Omit unless data is required by the HTTP method)*                                                                                        |
 | `--accept <MIME_TYPE>`                    | Overrides the default `Accept` header. Used for paths that can return data in multiple formats (Jamf Pro's Classic API can return data as either JSON or XML). *(Optional, "application/JSON") will be requested if not specified* |
 | `--content`, `--content-type <MIME_TYPE>` | Overrides the `Content-Type` header for the request. <br>*(Optional, defaults to "text/XML" for Classic API, "application/JSON" for Jamf Pro API)*                                                                                 |
-| `--cacheLocalAuth "true|false"`           | For targets that require authentication, use "true" to cache the auth. If you include the same option when making subsequent calls, the cached authentication will be re-used. Use "false" to reset the authentication.            |
+| `--cacheLocalAuth` "true" or "false"      | For targets that require authentication, use "true" to cache the auth. If you include the same option when making subsequent calls, the cached authentication will be re-used. Use "false" to reset the authentication.            |
 
 
 
