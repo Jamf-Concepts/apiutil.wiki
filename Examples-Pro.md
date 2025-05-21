@@ -3,6 +3,8 @@
 
 ## JAMF Pro Examples
 
+&nbsp;
+
 #### A simple "GET"
 ```sh
 jamfapi --path "/JSSResource/buildings"
@@ -29,6 +31,8 @@ If the Jamf Pro server has just one building configured and it's named "Apple Pa
 ]
 ```
 
+&nbsp;
+
 #### Same request, more parameters
 
 The following command will produce the exact same result as the example above because all of the added parameter values match their defaults. There's no technical reason to specify default values explicitly but some developers like to put them in anyway to make the command more self-documenting. The parameter values in this example are wrapped in quotes. This is only technically required when a value contains an un-escaped shell delimiter character (e.g., a space), but some developers like to quote things anyway to make it easier to see that the enclosed string is the parameter's value. The "\\" at the end of all but the last line is the shell script "continuation character". It's used here as an example of how to break a command into multiple lines if you wish to improve your script's readability when a command has many parameters. 
@@ -41,6 +45,8 @@ jamfapi \
   --path "/JSSResource/buildings"
 ```
 
+&nbsp;
+
 #### Retrieving XML
 
 The output returned by the previous examples has been in JSON format because it's the jamfapi command's default and we have not overridden it with an `--accept` parameter. But if we are using a Classic API path, we also have the choice to request XML output. 
@@ -52,6 +58,8 @@ jamfapi --target "pro-prod" --path "/JSSResource/buildings" --accept "text/xml"
 Historically, many API scripts using Jamf Pro's Classic API would request XML-formatted output because command line utilities for parsing XML (i.e. xpath and xmllint) came pre-installed in macOS while jq, a common tool for parsing JSON, was not. But jq is included in current versions of macOS and is generally considered to be easier to use that xpath. 
 
 However, you may require data in XML format when you intend to modify it for re-use as the data for a subsequent POST or PUT to a Classic API path. Jamf Pro's Classic API accepts only XML data for these http methods. 
+
+&nbsp;
 
 #### Creating a new resource
 
@@ -88,6 +96,8 @@ EOF
 
 jamfapi --method "POST" --path "/api/v1/buildings" --data "${JSON}"
 ```
+
+&nbsp;
 
 #### Filtering, Sorting, and Pagination of Jamf Pro API results
 
@@ -129,6 +139,8 @@ PATH+="&filter=model%3D%3D%22iPad%2A%22'"
 
 jamfapi --path "${PATH}"
 ```
+
+&nbsp;
 
 #### Using cached credentials
 
