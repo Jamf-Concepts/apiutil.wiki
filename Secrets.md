@@ -22,7 +22,9 @@ Let's consider some of the security best practices we're violating here.
 JAMF_USER="my-admin-username"
 ```
 
-Many of us just have a full admin user and re-use it for everything and we've gotten away with it. So far, at least. But a full admin login is the keys to the kingdom. Think of what could happen if those leaked out. Most scripts only need to read a select set of data objects in an app, and often only need write access to an even smaller set of data. Take the extra few minutes to setup an API Role and API Credential that's limited to just the access your script requires. 
+Many of us just have a full admin user and re-use it for everything and we've gotten away with it. So far, at least. But a full admin login is the keys to the kingdom. Think of what could happen if those leaked out. 
+
+Most scripts only need to read a select set of data objects, and often only need write access to an even smaller set of data. Take the extra few minutes to setup an API Role and API Credential that's limited to just the access your script requires. 
 
 **Don't leave secrets in plain sight**
 
@@ -31,9 +33,9 @@ JAMF_USER="my-admin-username"
 JAMF_PASSWORD="my-api-password"
 ```
 
-It's so easy for malware installed at even our user level to read that, or for us to forget to redact the secrets before sharing the script. 
+It's easy for malware installed at even the user level to read that, or for us to forget to redact the secrets before sharing the script. 
 
-There are better methods. We could store the secrets in a hidden file in our user home directory and read them in from there, just like how things like curl can read their credentials from a .netrc file. Another approach with similar aims is to have the script fetch its secrets from environment variables. In both of these approaches, the secrets are still saved unencrypted at rest, but at least they're outside our project directory so it's a lot less likely we'll accidentally save it to GitHub or copy-paste them into a chat message along with some code. So in that respect, these strategies are much better than putting the secrets right in our script, but they're still not super secure. 
+There are better methods. We could store the secrets in a hidden file in our user home directory and read them in from there, just like how things like curl can read their credentials from a .netrc file. Another approach with similar aims is to have the script fetch its secrets from environment variables. In both of these approaches, the secrets are still saved unencrypted at rest, but at least they're outside our project directory so it's a lot less likely we'll accidentally save it to GitHub or copy-paste them into a chat message along with some code. So in that respect, these strategies are better than putting the secrets right in our script, but they're still not super secure. 
 
 **Avoid supplying secrets via command line parameters**
 
@@ -52,7 +54,7 @@ In the above example, we're feeding in the secrets from the command line. Simila
 
 `curl --user "my-username:my-password" "https://my.jamfcloud.com/api/v1/auth/token"`
 
-Both of these are bad practice because command line invocations that include secrets in their parameters can appear in the computer's process list and could find their way into system log files. Threat actors know all about it. 
+Both of these are not ideal practice because command line invocations that include secrets in their parameters can appear in the computer's process list and could find their way into system log files. Threat actors know all about it. 
 
 **Interactive entry is OK**
 
@@ -71,7 +73,7 @@ read -s -p "Enter your Jamf Pro API password: " JAMF_PASSWORD
 
 ```
 
-That's a good way to do it, in theory, at least, but a password manager isn't going to supply that information like it would for a web browser login and it's a bit of a hassle to have to type in our usernames and passwords all the time. So, human nature being what it is, we may be tempted to use some bad practices like using simple passwords that are vulnerable to brute-force attacks, or re-using one password for lots of different logins which can lead to privilege escalations. 
+That's a good way to do it, in theory, at least, but a password manager isn't going to supply that information like it would when we're logging into a web page and it's a bit of a hassle to have to type in our usernames and passwords all the time. So, human nature being what it is, we may be tempted to use short and simple passwords that are more vulnerable to brute-force attacks, or re-using one password to login to lots of different systems which can lead to privilege escalations. 
 
 **Fetching Secrets from the macOS Keychain**
 
@@ -85,6 +87,8 @@ That approach has the significant advantage of achieving encryption at rest. But
 ### Securing Credentials with the API Utility
 
 The API Utility tries to promote good practices by making it easier for us to do the right thing. We can create lots of target configurations, each with the minimum required authorization required by our applications. You only have to enter a target's secrets once when you're creating the target and thereafter you can call on them by name, making it much easier to use complex passwords and switch from using username and password logins to role-based access controls and client credential authentication. Also, the secrets stored in the keychain by the API utility can only be read by the API Utility, or by Keychain Access with an admin authentication. Other processes won't be able to access them. 
+
+Finally, there's an option to require a local user auth (e.g. press touch-ID) anytime something asks the API Utility to access the secret. So, for example, an admin in a higher-security environment might choose to turn that on for a credential that has write access to something sensitive. 
 
 
 ### API Secrets in other Languages
