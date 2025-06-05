@@ -53,8 +53,9 @@ Install the .app file in your Applications folder.
 
 Open the app and click the `Add` button to enter an API user for a Jamf server. Don't add more than one for now. 
 
-The login information defaults to the "API Client" option by default but if you're not already familiar with those, switch to username and password and use that for now. You might choose to start with an auditor user to make sure you can only read information from the database. You can move on to things like adding or updating data once you've got the hand of things. 
+The login information defaults to the "API Client" option by default but if you're not already familiar with those, switch that setting to "Username and password" and use that for now. 
 
+Don't check the box to require local user authentication down at the bottom. We'll cover that topic a little later. 
 
 
 ### 3. Try it out
