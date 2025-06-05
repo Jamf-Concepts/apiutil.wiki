@@ -107,7 +107,7 @@ source ~/.zshrc
 Now, we can do the exact same API call we did during the Quick Start, but with a much shorter path to the utility:
 
 ```sh
-Jamfapi --path "/JSSResource/categories"
+jamfapi --path "/JSSResource/categories"
 ```
 
 If you use bash rather than z-shell, use these commands: 
