@@ -99,21 +99,24 @@ If you only need the shortcut for your own account, you can add an alias in your
 sh -c "echo '\nalias jamfapi=\"/Applications/API\ Utility.app/Contents/MacOS/apiutil\"' >> ~/.zshrc"
 ```
 
-Now, any new terminal session will have the jamfapi alias available. If you want to make the `apiclient` shortcut available in your current Terminal window, just reload the shell configuration file:
+Now, any newly-created terminal session will have the "jamfapi" alias available. If you want to make the shortcut available in your current Terminal window, just reload the shell configuration file:
 
 ```sh
 source ~/.zshrc
 ```
 
-Now, we can do the exact same API call we did during the Quick Start, but with a much shorter path to the utility:
+Now, we can do the exact same API call we did during the Quick Start, but this time with a much shorter path to the utility!
 
 ```sh
 jamfapi --path "/JSSResource/categories"
 ```
 
-Most users are done with this part of the setup and are ready to get going with doing more API calls. But some coverage of special situations follow. 
+Most users are now done with the setup and are all set to make API calls. But some coverage of special situations follow. 
 
-If you use bash rather than z-shell, use these commands: 
+&nbsp;
+--
+
+If you use bash rather than z-shell, please use these commands instead of the ones  above. If you don't know the difference between bash and z-shell, you're almost definitely using z-shell and can ignore this section. 
 
 ```sh
 sh -c "echo '\nalias jamfapi=\"/Applications/API\ Utility.app/Contents/MacOS/apiutil\"' >> ~/.bash_profile"
