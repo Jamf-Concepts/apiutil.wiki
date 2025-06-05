@@ -45,11 +45,17 @@ The apiutil binary handles the rest.
 
 ### 1. Installation
 
-Please only download the API Utility app from [GitHub Releases](https://github.com/Jamf-Concepts/apiutil/releases/latest). The app is signed by Jamf Software (483DWKW443). Install the .app file in your Applications folder. 
+Please only download the API Utility app from [GitHub Releases](https://github.com/Jamf-Concepts/apiutil/releases/latest). The app is signed by Jamf Software (483DWKW443). 
+
+Install the .app file in your Applications folder. 
 
 ### 2. Configure a target
 
 Open the app and click the `Add` button to enter an API user for a Jamf server. Don't add more than one for now. 
+
+The login information defaults to the "API Client" option by default but if you're not already familiar with those, switch to username and password and use that for now. You might choose to start with an auditor user to make sure you can only read information from the database. You can move on to things like adding or updating data once you've got the hand of things. 
+
+
 
 ### 3. Try it out
 
@@ -92,10 +98,16 @@ If you only need the shortcut for your own account, you can add an alias in your
 sh -c "echo '\nalias jamfapi=\"/Applications/API\ Utility.app/Contents/MacOS/apiutil\"' >> ~/.zshrc"
 ```
 
-Now, any new terminal session will have the jamfapi alias available. If you want to update your current Terminal window, reload the shell configuration file:
+Now, any new terminal session will have the jamfapi alias available. If you want to make the `apiclient` shortcut available in your current Terminal window, just reload the shell configuration file:
 
 ```sh
 source ~/.zshrc
+```
+
+Now, we can do the exact same API call we did during the Quick Start, but with a much shorter path to the utility:
+
+```sh
+Jamfapi --path "/JSSResource/categories"
 ```
 
 If you use bash rather than z-shell, use these commands: 
