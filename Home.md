@@ -110,6 +110,8 @@ Now, we can do the exact same API call we did during the Quick Start, but with a
 jamfapi --path "/JSSResource/categories"
 ```
 
+Most users are done with this part of the setup and are ready to get going with doing more API calls. But some coverage of special situations follow. 
+
 If you use bash rather than z-shell, use these commands: 
 
 ```sh
