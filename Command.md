@@ -1,20 +1,20 @@
 ## The API Command Line Utility
 
-jamfapi(1)
+apiutil(1)
 
 ### NAME  
 
-jamfapi – A command-line tool for interacting with Jamf APIs.
+apiutil – A command-line tool for interacting with Jamf APIs.
 
 ### SYNOPSIS  
 
 ```sh
-jamfapi [OPTIONS]
+apiutil [OPTIONS]
 ```
 
 ### DESCRIPTION  
 
-jamfapi simplifies the process of making API calls to Jamf product APIs. A companion GUI app is run prior to calling the command line binary to setup target server URLs and authentication credentials. 
+apiutil simplifies the process of making API calls to Jamf product APIs. A companion GUI app is run prior to calling the command line binary to setup target server URLs and authentication credentials. 
 
 ### OPTIONS  
 
@@ -34,12 +34,12 @@ jamfapi simplifies the process of making API calls to Jamf product APIs. A compa
 
 Get a list of buildings:  
 ```
-jamfapi --target "pro-prod" --path "/JSSResource/buildings"
+apiutil --target "pro-prod" --path "/JSSResource/buildings"
 ```
 
 Create a new building:  
 ```
-jamfapi --method "POST" --path "/JSSResource/buildings" --data "<building><name>Building Name</name></building>"
+apiutil --method "POST" --path "/JSSResource/buildings" --data "<building><name>Building Name</name></building>"
 ```
 ### EXIT STATUS  
 

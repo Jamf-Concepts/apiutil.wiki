@@ -1,16 +1,13 @@
-![](./images/jamfapiIcon.png)
-
-
 # Handling API Errors
 
-After making the call to jamfapi, your script can check the value of the "$?" exit code shell variable. If the exit code is 0, jamfapi did not report any errors. If it's 1, an error occurred. 
+After making the call to apiutil, your script can check the value of the "$?" exit code shell variable. If the exit code is 0, apiutil did not report any errors. If it's 1, an error occurred. 
 
 If there's an error, the utility will return an message to stderr so you'll see it in your terminal output. 
 
 
 ```sh
 PATH="/api/v1/no-such-path-exists"
-jamfapi --path "${PATH}"
+apiutil --path "${PATH}"
 GET httpStatusCode: 404
 ```
 
@@ -20,7 +17,7 @@ In scripts, however, stderr isn't going to saved to a capture variable by defaul
 #!/bin/bash
 # The output of this script will be "GET httpStatusCode: 404"
 PATH="/api/v1/no-such-path-exists"
-JSON=$(jamfapi --path "${PATH}" 2>&1)
+JSON=$(apiutil --path "${PATH}" 2>&1)
 echo "$JSON"
 ```
 
@@ -43,7 +40,7 @@ GROUP_NAME="students"
 PATH="/JSSResource/mobiledevicegroups/name/${GROUP_NAME}"
 
 # Make an API call
-group_json=$(jamfapi --target "$TARGET" --path "$PATH" 2>&1)
+group_json=$(apiutil --target "$TARGET" --path "$PATH" 2>&1)
 
 LAST_STATUS=$?  # Capture the exit code to a variable. 
 
@@ -76,7 +73,7 @@ If we have a group called "students" with two members, the script will output:
 But if we tried to look up a group name that doesn't exist, the script will return:
 
 ```sh
-❌ Error running jamfapi. The API returned:
+❌ Error running apiutil. The API returned:
 GET httpStatusCode: 404
 ```
 
@@ -93,7 +90,7 @@ For Jamf Pro, all paths need to start with /JSSResource or /api. If yours doesn'
 
 ```sh
 $ PATH="/computer-groups"
-$ jamfapi --target "mytarget" --path "#{PATH}"
+$ apiutil --target "mytarget" --path "#{PATH}"
 Unrecognized endpoint: '/computer-groups'. Failed with status code: 404
 
 $ echo $?
@@ -106,7 +103,7 @@ If you only have one target setup you don't need to specify it when you make an 
 
 ```sh
 $ PATH="/JSSResource/no-such-path" 
-$ jamfapi --path "${PATH}" 
+$ apiutil --path "${PATH}" 
 
 more than one environment found. Please specify one using the --target flag
 
