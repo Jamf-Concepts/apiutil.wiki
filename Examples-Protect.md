@@ -1,6 +1,3 @@
-![](./images/jamfapiIcon.png)
-
-
 # macOS Endpoint Protection API Example
 
 [Jamf Protect API Documentation](https://learn.jamf.com/en-US/bundle/jamf-protect-documentation/page/Jamf_Protect_API.html)
@@ -18,7 +15,7 @@ ACCESS_TOKEN=$(curl \
 But once you've configured your API information in the API Utility app, you can obtain a token by simply saying: 
 
 ```sh
-ACCESS_TOKEN=$(jamfapi --target "your-protect-target-name")
+ACCESS_TOKEN=$(apiutil --target "your-protect-target-name")
 ```
 
 Then you can use the token to authenticate API calls... 

@@ -22,7 +22,7 @@ Say we're writing a script to pull down information about all the computers enro
 
 The Jamf API Utility app simplifies all of that. Once we've saved our credentials, instead of writing the 50-line script described above, now it's just a one-liner...
 
-`jamfapi --path "/api/v1/computers-inventory"`
+`apiutil --path "/api/v1/computers-inventory"`
 
 The apiutil binary handles the rest. 
 
@@ -91,15 +91,15 @@ If the API Utility app is in your Applications folder, you could call the comman
 
 `/Applications/API\ Utility.app/Contents/MacOS/apiutil  ...`
 
-But that's a lot to type. We can create a shortcut so we can simply say `jamfapi  ...`. (Note that the examples in this documentation assume you've made an alias called "jamfapi" but you can call it whatever you want.)
+But that's a lot to type. We can create a shortcut so we can simply say `apiutil  ...`. (Note that the examples in this documentation assume you've made an alias called "apiutil" but you can call it whatever you want.)
 
 If you only need the shortcut for your own account, you can add an alias in your shell configuration file. You can do that by editing your ~/.zshrc file by hand, or with this command line:
 
 ```sh
-sh -c "echo '\nalias jamfapi=\"/Applications/API\ Utility.app/Contents/MacOS/apiutil\"' >> ~/.zshrc"
+sh -c "echo '\nalias apiutil=\"/Applications/API\ Utility.app/Contents/MacOS/apiutil\"' >> ~/.zshrc"
 ```
 
-Now, any newly-created terminal session will have the "jamfapi" alias available. If you want to make the shortcut available in your current Terminal window, just reload the shell configuration file:
+Now, any newly-created terminal session will have the "apiutil" alias available. If you want to make the shortcut available in your current Terminal window, just reload the shell configuration file:
 
 ```sh
 source ~/.zshrc
@@ -108,7 +108,7 @@ source ~/.zshrc
 Now, we can do the exact same API call we did during the Quick Start, but this time with a much shorter path to the utility!
 
 ```sh
-jamfapi --path "/JSSResource/categories"
+apiutil --path "/JSSResource/categories"
 ```
 
 Most users are now done with the setup and are all set to make API calls. But some coverage of special situations follow. 
@@ -119,25 +119,25 @@ Most users are now done with the setup and are all set to make API calls. But so
 If you use bash rather than z-shell, please use these commands instead of the ones  above. If you don't know the difference between bash and z-shell, you're almost definitely using z-shell and can ignore this section. 
 
 ```sh
-sh -c "echo '\nalias jamfapi=\"/Applications/API\ Utility.app/Contents/MacOS/apiutil\"' >> ~/.bash_profile"
+sh -c "echo '\nalias apiutil=\"/Applications/API\ Utility.app/Contents/MacOS/apiutil\"' >> ~/.bash_profile"
 
 source ~/.bash_profile
 ```
 
-After updating your shell configuration file, you'll be able to use the `jamfapi` alias instead of the full path to the command line executable. 
+After updating your shell configuration file, you'll be able to use the `apiutil` alias instead of the full path to the command line executable. 
 
 As an alternative to all of the above, if you want to make a simplified command path available to all users, all shells, and all editors, we can add a wrapper script to a directory that's already in macOS's default search path. `/usr/local/bin` is a commonly-used location.
 
 ```sh
-sudo tee /usr/local/bin/jamfapi > /dev/null <<'EOF'
+sudo tee /usr/local/bin/apiutil > /dev/null <<'EOF'
 #!/bin/sh
 "/Applications/API Utility.app/Contents/MacOS/apiutil" "$@"
 EOF
 
-sudo chown root:wheel /usr/local/bin/jamfapi
-sudo chmod +x /usr/local/bin/jamfapi
+sudo chown root:wheel /usr/local/bin/apiutil
+sudo chmod +x /usr/local/bin/apiutil
 ```
-In the remainder of this document, we'll be calling the command line utility as `jamfapi` rather than with the full path. 
+In the remainder of this document, we'll be calling the command line utility as `apiutil` rather than with the full path. 
 
 &nbsp;
 
@@ -209,5 +209,5 @@ This project is offered under the terms of the [Jamf Concepts Use Agreement](htt
 
 ### Sharing Your Feedback
 
-We'd love to hear about your experience using the utility and suggestions for improvements. Please use [GitHub Issues](https://github.com/Jamf-Concepts/jamfapi/issues) to contact us. 
+We'd love to hear about your experience using the utility and suggestions for improvements. Please use [GitHub Issues](https://github.com/Jamf-Concepts/apiutil/issues) to contact us. 
 
