@@ -9,4 +9,5 @@
   * [Jamf School Examples](Examples-School)
 * [Handling API Errors](Errors)
 * [Application Logs and Troubleshooting](Troubleshooting)
+* [Running from a Launch Daemon](Launchd)
 * [Appendix: How To Keep a Secret](Secrets)
