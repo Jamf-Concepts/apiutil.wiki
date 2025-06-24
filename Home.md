@@ -169,7 +169,7 @@ In the example below, a target has previously been saved with the name "pro".
 
 Enter a **server URL** and the **login information** for your product instance. Don't include a "/" at the end of the URL. 
 
-The "**Require local authentication**" option may be used to protect your saved credentials. When enabled, attempts to access the associated target information via the API Utility app will require macOS user authentication. Touch ID makes it easy. For more information on approaches to securing script secrets, please see "[How to Keep a Secret](Secrets)". For information on how to authenticate a target on scripts that make repeated API calls, please see the [Using Cached Credentials](Examples-Pro#using-cached-credentials) section of the Jamf Pro Examples page.
+The "**Require local authentication**" option may be used to protect your saved credentials. When enabled, attempts to access the associated target information via the command line will require a macOS user authentication. Touch ID makes it easy. For more information on approaches to securing script secrets, please see "[How to Keep a Secret](Secrets)". For information on how to authenticate a target on scripts that make repeated API calls, please see the [Using Cached Credentials](Examples-Pro#using-cached-credentials) section of the Jamf Pro Examples page.
 
 <img src="images/authenticate.png" width="900">
 
