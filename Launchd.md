@@ -1,13 +1,10 @@
-## Running from launchd
+## Running from a Launch Daemon
 
 The API Utility app can be configured to run through a launch daemon to perform a scheduled task.  
 
 Launch the app with elevated privileges.
 
 ```sudo /Applications/API\ Utility.app/Contents/MacOS/apiutil```
-
-The following prompt may occur, if so provide the credentials of a local admin.<br>
-![](./images/root-allowAccess.png)
 
 Add the desired target(s). <br>
 ![](./images/rootApp.png)
