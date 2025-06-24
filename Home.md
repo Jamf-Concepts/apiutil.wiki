@@ -111,7 +111,7 @@ Now, we can do the exact same API call we did during the Quick Start, but this t
 apiutil --path "/JSSResource/categories"
 ```
 
-Most users are now done with the setup and are all set to make API calls. But some coverage of special situations follow. 
+That's all that's needed for most users but some coverage of special situations follows. 
 
 &nbsp;
 --
