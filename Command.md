@@ -41,6 +41,23 @@ Create a new building:
 ```
 apiutil --method "POST" --path "/JSSResource/buildings" --data "<building><name>Building Name</name></building>"
 ```
+
+XML/JSON files can also be used rather than entering the configuration in-line: 
+```
+apiutil --method "POST" --path "/JSSResource/buildings" --data "/Users/support/Downloads/new_building.xml"
+```
+
+If using a file to create/modify an object access to the folder containing the file must first be enabled. Open the UI for API Utility and go to Settings:
+   * click apiutil in the menu bar<br>
+   * click Settings.... <br>
+   * click + <br>
+   * browse to and select the folder containing the file<br>
+
+For example, to access files contained in /Users/Shared/Replicator (and sub-folders):
+![](./images/access.png)
+
+Important: Files located with-in the user's Downloads folder (or sub-folder) do not need to be added to the permitted file access paths.
+
 ### EXIT STATUS  
 
 ```
