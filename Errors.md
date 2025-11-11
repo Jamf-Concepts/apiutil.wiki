@@ -2,23 +2,25 @@
 
 After making the call to apiutil, your script can check the value of the "$?" exit code shell variable. If the exit code is 0, apiutil did not report any errors. If it's 1, an error occurred. 
 
-If there's an error, the utility will return an message to stderr so you'll see it in your terminal output. 
+If there's an error, the utility will return a message to stderr and you'll see it in your terminal output. 
 
 
 ```sh
-PATH="/api/v1/no-such-path-exists"
-apiutil --path "${PATH}"
+% apiutil --path "/api/v1/nosuch"
 GET httpStatusCode: 404
 ```
 
-In scripts, however, stderr isn't going to saved to a capture variable by default. You have to ask for it. The construct `2>&1` at the end of a command tells the shell to redirect errors to stdout. 
+In scripts, however, stderr isn't going to be saved to a variable by default. You have to ask for it. The construct `2>&1` at the end of a command tells the shell to redirect stderr to stdout. 
 
 ```sh
 #!/bin/bash
 # The output of this script will be "GET httpStatusCode: 404"
-PATH="/api/v1/no-such-path-exists"
-JSON=$(apiutil --path "${PATH}" 2>&1)
+JSON=$(apiutil --path "/api/v1/nosuch" 2>&1)
+echo "Return code: $?" 
 echo "$JSON"
+# Output will be: 
+# Return code: 1
+# GET httpStatusCode: 404"
 ```
 
 #### Error handling example
@@ -86,11 +88,11 @@ Most API errors are going to be things that were returned by your server instanc
 
 #### Bad Path
 
-For Jamf Pro, all paths need to start with /JSSResource or /api. If yours doesn't, the app won't bother sending the request. It will just return an error immediately.
+For Jamf Pro, all paths need to start with /JSSResource or /api. If yours doesn't, the app won't bother sending the request. It will just return an error immediately. HTTP Status 404 means "Not found."
 
 ```sh
-$ PATH="/computer-groups"
-$ apiutil --target "mytarget" --path "#{PATH}"
+
+$ apiutil --target "mytarget" --path "/computer-groups"
 Unrecognized endpoint: '/computer-groups'. Failed with status code: 404
 
 $ echo $?
@@ -99,7 +101,7 @@ $ echo $?
 
 #### Missing Target
 
-If you only have one target setup you don't need to specify it when you make an API call. But if you have more than one target, you do. In this example, the developer has a couple targets available but didn't specify which one they wanted. 
+If you only have one target set up in API Util, you don't need to specify it when you make an API call. But if you have more than one target, you do. In this example, the developer has a couple targets available but didn't specify which one they wanted. 
 
 ```sh
 $ PATH="/JSSResource/no-such-path" 
