@@ -35,6 +35,11 @@ apiutil simplifies the process of making API calls to Jamf product APIs. A compa
 
 ### EXAMPLES  
 
+Determine if an update to the app is available:
+```
+apiutil -v | jq -r '."update-available"'
+```
+
 Get a list of buildings:  
 ```
 apiutil --target "pro-prod" --path "/JSSResource/buildings"
