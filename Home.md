@@ -1,4 +1,4 @@
-![GitHub release (latest by date)](https://img.shields.io/github/v/release/Jamf-Concepts/apiutil?display_name=tag) ![GitHub all releases](https://img.shields.io/github/downloads/Jamf-Concepts/apiutil/total)
+![GitHub release (latest by date)](https://img.shields.io/github/v/release/Jamf-Concepts/apiutil?display_name=tag) ![GitHub all releases](https://img.shields.io/github/downloads/Jamf-Concepts/apiutil/total)  ![GitHub latest release](https://img.shields.io/github/downloads/Jamf-Concepts/jamfapi/latest/total)
 
 &nbsp;
 

@@ -20,6 +20,9 @@ apiutil simplifies the process of making API calls to Jamf product APIs. A compa
 
 | Argument                                  | Description                                                                                                                                                                                                                        |
 |-------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `--help, -h`                              | Displays help on available command line parameters, basic usage examples.  
+| `--show-targets, -s`                      | Displays a list of targets, both name and URL.  
+| `--version, -v`                           | Displays version information; running version, latest available version, and if an update is available.   
 | `--target <NAME>`                         | Specifies the target API server and authentication for the request by its display name. <br>*(Optional if only one target has been configured for the app, required otherwise)*                                                    |
 | `--method <METHOD>`                       | The HTTP method for the API request, e.g. GET, POST, PUT, PATCH, DELETE. <br>*(Optional. A get will be performed if not specified)*                                                                                                |
 | `--path <PATH>`                           | Specifies the API path, relative to the base server URL. For example, `/JSSResource/buildings` or `/api/v1/buildings/id/9`. <br>*(Required if making an API call. Calling a target with no path will return a bearer token.)*      |
