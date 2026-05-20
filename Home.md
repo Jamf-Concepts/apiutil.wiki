@@ -223,6 +223,23 @@ The Jamf School API uses a [Network ID and API key](https://school.jamfcloud.com
 
 <img src="images/addSchool.png" width="600">
 
+### Importing a list of targets
+
+If you have several environments to manage or several accounts in one environment it may be more convenient to import a list. As the list wil include credentials for each target extreme caution should be exercised as to not expose them. The import file should follow the following example (header row optional):
+```
+environment, display name, server URL, account, pass, API client, action
+Jamf Pro, acme, https://acme.jamfcloud.com, admin, s3cr3t, false
+Jamf Pro, acme-api-client, https://acme.jamfcloud.com, client-abc1234, client-secret4, true 
+```
+- environment must be one of the following: Jamf Pro, Jamf School, or Jamf Protect
+- specifying 'action' is optional, it defaults to add if not specified.
+
+When removing targets all that is required is environment, display name, and action have non-empty values. Other values can be passed, it is recommended to pass empty values. For example:
+```
+environment, display name, server URL, account, pass, API client, action
+Jamf Pro, acme, , , , , remove
+Jamf Pro, acme-api-client, , , , , remove 
+```
 
 &nbsp;
 
